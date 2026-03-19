@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ims-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ims-frontend
+  template:
+    metadata:
+      labels:
+        app: ims-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: sunnyshankar081/ims-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: ims-frontend-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ims-frontend-svc
+spec:
+  selector:
+    app: ims-frontend
+  ports:
+    - port: 3000
+      targetPort: 3000
